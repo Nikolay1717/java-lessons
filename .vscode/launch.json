@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "OperationCheck",
+            "request": "launch",
+            "mainClass": "demo.OperationCheck",
+            "projectName": "test_d488c1c2"
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "demo.App"
+        }
+    ]
+}

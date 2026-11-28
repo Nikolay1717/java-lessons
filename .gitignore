@@ -1,0 +1,10 @@
+out/
+*.class
+
+*.log
+*.gz
+
+.idea/
+*.iml
+
+Thumbs.db
