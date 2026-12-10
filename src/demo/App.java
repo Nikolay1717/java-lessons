@@ -1,23 +1,16 @@
 package demo;
 
 import java.util.Scanner;
-import java.util.Map;
-import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.List;
 
 public class App {
-
     public static void main(String[] args) {
-
-        // собрать словарь
-        Map<String, Operation> operations = new HashMap<>();
-        operations.put("+", new Add());
-        operations.put("-", new Subtract());
-        operations.put("*", new Multiply());
-        operations.put("/", new Divide());
         
         Scanner scanner = new Scanner(System.in, System.console().charset());
         ScientificCalculator calculator = new ScientificCalculator("научный");
-
+        List<String> history = new ArrayList<>();
+        
         while (true) {
             
             System.out.println("Операция (+, -, *, /, квадрат) или стоп:");
@@ -36,17 +29,17 @@ public class App {
                     case "квадрат" -> {
                         int result = calculator.square(Integer.parseInt(firstNumber));
                         System.out.println("Результат: " + result);
+                        history.add(operation + " = " + result);
                     }
                     default -> {
-                        double firstNumberDouble = Double.parseDouble(firstNumber);
-                        double secondNumberDouble = Double.parseDouble(secondNumber);
-                        Operation operationObject = operations.get(operation);
-                        if (operationObject == null) {
+                        Command command = Command.find(operation);
+                        if (command == null) {
                             System.out.println("Неизвестная операция");
                             continue;
                         }
-                        double result = operationObject.apply(firstNumberDouble, secondNumberDouble);
+                        double result = command.operation().apply(Double.parseDouble(firstNumber), Double.parseDouble(secondNumber));
                         System.out.println("Результат: " + result);
+                        history.add(operation + " = " + result);
                     }
                 }
             } catch (NumberFormatException error) {
@@ -56,6 +49,12 @@ public class App {
             }
         }
         scanner.close();
+
+        System.out.println("История:");
+        for (String line : history) {
+            System.out.println(line);
+        }
+
         System.out.println("Операций: " + calculator.operations());
     }
 }

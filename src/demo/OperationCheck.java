@@ -18,6 +18,9 @@ public class OperationCheck {
         } catch (IllegalArgumentException error) {
             System.out.println("деление на ноль - ок");
         }
+        
+        check("2 + 3 enum", Command.find("+").operation().apply(2, 3), 5);
+        check("5 - 2 enum", Command.find("-").operation().apply(5, 2), 3);
     
         System.out.println("Все проверки прошли");
     }
