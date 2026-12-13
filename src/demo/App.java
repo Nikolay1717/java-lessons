@@ -3,13 +3,25 @@ package demo;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.List;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class App {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         
         Scanner scanner = new Scanner(System.in, System.console().charset());
         ScientificCalculator calculator = new ScientificCalculator("научный");
-        List<String> history = new ArrayList<>();
+        List<HistoryEntry> history = new ArrayList<>();
+        List<String> lines = new ArrayList<>();
+
+        Path path = Path.of("history.txt");
+        if (Files.exists(path)) {
+            for (String line : Files.readAllLines(path)) {
+                String[] parts = line.split(" = ", 2);
+                history.add(new HistoryEntry(parts[0], Double.parseDouble(parts[1])));
+            }
+        }
         
         while (true) {
             
@@ -29,7 +41,7 @@ public class App {
                     case "квадрат" -> {
                         int result = calculator.square(Integer.parseInt(firstNumber));
                         System.out.println("Результат: " + result);
-                        history.add(operation + " = " + result);
+                        history.add(new HistoryEntry(operation, result));
                     }
                     default -> {
                         Command command = Command.find(operation);
@@ -39,7 +51,7 @@ public class App {
                         }
                         double result = command.operation().apply(Double.parseDouble(firstNumber), Double.parseDouble(secondNumber));
                         System.out.println("Результат: " + result);
-                        history.add(operation + " = " + result);
+                        history.add(new HistoryEntry(operation, result));
                     }
                 }
             } catch (NumberFormatException error) {
@@ -51,10 +63,13 @@ public class App {
         scanner.close();
 
         System.out.println("История:");
-        for (String line : history) {
+        for (HistoryEntry entry : history) {
+            String line = entry.operation() + " = " + entry.result();
             System.out.println(line);
+            lines.add(line);
         }
 
+        Files.write(Path.of("history.txt"), lines);
         System.out.println("Операций: " + calculator.operations());
     }
 }
